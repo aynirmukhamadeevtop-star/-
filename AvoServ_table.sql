@@ -2,7 +2,7 @@
 CREATE TABLE clients (
     client_id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
+    phone VARCHAR(18) NOT NULL CHECK (phone ~ '^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$')
     discount NUMERIC(5,2) DEFAULT 0 CHECK (discount >= 0 AND discount <= 100)
 );
 
@@ -24,7 +24,7 @@ CREATE TABLE employees (
     position VARCHAR(100) NOT NULL,
     experience_years INT CHECK (experience_years >= 0),
     salary_coefficient NUMERIC(4,2) DEFAULT 1.00,
-    phone VARCHAR(20),
+    phone CHECK (phone ~ '^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$'),
     status VARCHAR(20) NOT NULL DEFAULT 'active'
 );
 
