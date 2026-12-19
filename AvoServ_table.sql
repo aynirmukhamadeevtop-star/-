@@ -24,7 +24,7 @@ CREATE TABLE employees (
     position VARCHAR(100) NOT NULL,
     experience_years INT CHECK (experience_years >= 0),
     salary_coefficient NUMERIC(4,2) DEFAULT 1.00,
-    phone VARCHAR(18) CHECK (phone ~ '^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$'),
+    phone VARCHAR(20) CHECK (phone ~ '^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$'),
     status VARCHAR(20) NOT NULL DEFAULT 'active'
 );
 
